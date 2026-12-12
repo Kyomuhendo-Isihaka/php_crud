@@ -21,7 +21,7 @@ include('dbcon.php');
 
                 <?php if (isset($_SESSION['message'])) { ?>
                     <h5 class="alert alert-success">
-                        <?= $_SESSION['message']; ?>
+                        <?= htmlspecialchars((string) $_SESSION['message'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>
                     </h5>
                     <?php unset($_SESSION['message']);
                 } ?>
@@ -64,16 +64,16 @@ include('dbcon.php');
                                                 <?= $row->id; ?>
                                             </td>
                                             <td>
-                                                <?= $row->fullname ?>
+                                                <?= htmlspecialchars((string) $row->fullname, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
                                             </td>
                                             <td>
-                                                <?= $row->email ?>
+                                                <?= htmlspecialchars((string) $row->email, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
                                             </td>
                                             <td>
-                                                <?= $row->phone ?>
+                                                <?= htmlspecialchars((string) $row->phone, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
                                             </td>
                                             <td>
-                                                <?= $row->course ?>
+                                                <?= htmlspecialchars((string) $row->course, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
                                             </td>
                                             <td>
                                                 <a href="student-edit.php?id=<?= $row->id; ?>" class="btn btn-primary">Edit</a>
@@ -91,7 +91,7 @@ include('dbcon.php');
                                 } else {
                                     ?>
                                     <tr>
-                                        <td colspan="5">No Recound Found</td>
+                                        <td colspan="7">No records found</td>
                                     </tr>
 
                                     <?php
